@@ -51,11 +51,12 @@ class DatabaseSeeder extends Seeder
         );
 
         $categoriesData = [
+            ['name' => 'Signature Drinks', 'slug' => 'signature-drinks', 'icon' => 'sparkles'],
             ['name' => 'Black', 'slug' => 'black', 'icon' => 'coffee'],
             ['name' => 'White', 'slug' => 'white', 'icon' => 'cup-soda'],
-            ['name' => 'Non Coffee', 'slug' => 'non-coffee', 'icon' => 'glass-water'],
-            ['name' => 'Tea', 'slug' => 'tea', 'icon' => 'leaf'],
-            ['name' => 'Food & Snack', 'slug' => 'food-snack', 'icon' => 'utensils'],
+            ['name' => 'Sweet Latte', 'slug' => 'sweet-latte', 'icon' => 'milk'],
+            ['name' => 'Tasty Latte', 'slug' => 'tasty-latte', 'icon' => 'star'],
+            ['name' => 'Non Coffee', 'slug' => 'non-coffee', 'icon' => 'leaf'],
         ];
 
         $categories = [];
@@ -67,25 +68,43 @@ class DatabaseSeeder extends Seeder
         }
 
         $productsData = [
-            ['category' => 'black', 'name' => 'Espresso', 'description' => 'Ekstraksi murni biji kopi lokal Ende Flores dengan crema tebal dan karakter bold.', 'selling_price' => 15000, 'is_available' => true, 'image' => 'images/products/espresso.jpg', 'is_best_seller' => false],
-            ['category' => 'black', 'name' => 'Americano', 'description' => 'Shot espresso dipadukan air panas atau es untuk rasa kopi yang bersih dan ringan.', 'selling_price' => 18000, 'is_available' => true, 'image' => 'images/products/americano.jpg', 'is_best_seller' => true],
-            ['category' => 'black', 'name' => 'Long Black', 'description' => 'Espresso dituangkan di atas air agar crema tetap terjaga dengan aroma kopi kuat.', 'selling_price' => 20000, 'is_available' => true, 'image' => 'images/products/long-black.jpg', 'is_best_seller' => false],
-            ['category' => 'black', 'name' => 'Flores Filter Brew', 'description' => 'Seduhan manual biji kopi Flores dengan karakter rasa jernih di Jl. Rambutan, Onekore, Ende.', 'selling_price' => 26000, 'is_available' => true, 'image' => 'images/products/flores-filter-brew.jpg', 'is_best_seller' => true],
+            // Signature Drinks (Best Seller) — Takeaway +IDR 2.000, Tumbler sendiri harga normal
+            ['category' => 'signature-drinks', 'name' => 'Shaken Sunset', 'description' => 'Jeruk segar, mint sejuk, dan kopi dengan sentuhan krim lembut. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 25000, 'is_available' => true, 'image' => 'images/products/shaken-sunset.jpg', 'is_best_seller' => true],
+            ['category' => 'signature-drinks', 'name' => 'Youcoffee', 'description' => 'Citrus segar berpadu kopi arabika dengan sensasi soda dan foam tebal. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 25000, 'is_available' => true, 'image' => 'images/products/youcoffee.jpg', 'is_best_seller' => true],
+            ['category' => 'signature-drinks', 'name' => 'Keli', 'description' => 'Cokelat dan cnartoon yang manis, berpadu oat milk lembut dan espresso. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 35000, 'is_available' => true, 'image' => 'images/products/keli.jpg', 'is_best_seller' => true],
+            ['category' => 'signature-drinks', 'name' => 'Mutu', 'description' => 'Matcha earthy dan pandan harum, berpadu oat milk lembut dan espresso. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 35000, 'is_available' => true, 'image' => 'images/products/mutu.jpg', 'is_best_seller' => true],
+            ['category' => 'signature-drinks', 'name' => 'Mont Blanc', 'description' => 'Perpaduan rasa kopi, krim, berstodar, dan japuk yang segar. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 35000, 'is_available' => true, 'image' => 'images/products/mont-blanc.jpg', 'is_best_seller' => true],
 
-            ['category' => 'white', 'name' => 'Kopi Susu Satik', 'description' => 'Kopi susu signature Satik Supply dengan perpaduan espresso, susu, dan manis yang pas sehari-hari.', 'selling_price' => 22000, 'is_available' => true, 'image' => 'images/products/kopi-susu-satik.jpg', 'is_best_seller' => true],
-            ['category' => 'white', 'name' => 'Cappuccino', 'description' => 'Perpaduan seimbang antara espresso, susu steam, dan busa susu lembut.', 'selling_price' => 23000, 'is_available' => true, 'image' => 'images/products/cappuccino.jpg', 'is_best_seller' => false],
-            ['category' => 'white', 'name' => 'Cafe Latte', 'description' => 'Kopi susu bertekstur creamy dan lembut yang nyaman diminum pagi maupun malam.', 'selling_price' => 23000, 'is_available' => true, 'image' => 'images/products/cafe-latte.jpg', 'is_best_seller' => false],
-            ['category' => 'white', 'name' => 'Caramel Latte', 'description' => 'Latte lembut dengan sentuhan karamel manis gurih yang berpadu halus dengan kopi.', 'selling_price' => 27000, 'is_available' => true, 'image' => 'images/products/caramel-latte.jpg', 'is_best_seller' => true],
+            // Black (Harga dasar Classic)
+            ['category' => 'black', 'name' => 'Espresso (Classic)', 'description' => 'Hot Only — Classic 15.000 | Premium 25.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 15000, 'is_available' => true, 'image' => 'images/products/espresso.jpg', 'is_best_seller' => false],
+            ['category' => 'black', 'name' => 'Americano (Classic)', 'description' => 'Classic 15.000 | Premium 25.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 15000, 'is_available' => true, 'image' => 'images/products/americano.jpg', 'is_best_seller' => false],
+            ['category' => 'black', 'name' => 'Filtered Coffee (Classic)', 'description' => 'Classic 18.000 | Premium 30.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 18000, 'is_available' => true, 'image' => 'images/products/filtered-coffee.jpg', 'is_best_seller' => false],
 
-            ['category' => 'non-coffee', 'name' => 'Chocolate Signature', 'description' => 'Minuman cokelat pekat dan menenangkan untuk bersantai tanpa kafein kopi.', 'selling_price' => 22000, 'is_available' => true, 'image' => 'images/products/chocolate-signature.jpg', 'is_best_seller' => true],
-            ['category' => 'non-coffee', 'name' => 'Matcha Latte', 'description' => 'Perpaduan bubuk matcha dan susu yang creamy dengan rasa khas.', 'selling_price' => 26000, 'is_available' => true, 'image' => 'images/products/matcha-latte.jpg', 'is_best_seller' => false],
+            // White (Harga dasar Classic)
+            ['category' => 'white', 'name' => 'Latte (Classic)', 'description' => 'Classic 23.000 | Premium 35.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 23000, 'is_available' => true, 'image' => 'images/products/latte.jpg', 'is_best_seller' => false],
+            ['category' => 'white', 'name' => 'Cappuccino (Classic)', 'description' => 'Hot Only — Classic 20.000 | Premium 30.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 20000, 'is_available' => true, 'image' => 'images/products/cappuccino.jpg', 'is_best_seller' => false],
+            ['category' => 'white', 'name' => 'Flat White (Classic)', 'description' => 'Hot Only — Classic 18.000 | Premium 28.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 18000, 'is_available' => true, 'image' => 'images/products/flat-white.jpg', 'is_best_seller' => false],
+            ['category' => 'white', 'name' => 'Dirty Latte (Classic)', 'description' => 'Iced Only — Classic 20.000 | Premium 30.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 20000, 'is_available' => true, 'image' => 'images/products/dirty-latte.jpg', 'is_best_seller' => false],
 
-            ['category' => 'tea', 'name' => 'Lemon Tea', 'description' => 'Teh segar dengan perasan lemon yang ringan untuk menyegarkan tenggorokan.', 'selling_price' => 15000, 'is_available' => true, 'image' => 'images/products/lemon-tea.jpg', 'is_best_seller' => false],
-            ['category' => 'tea', 'name' => 'Lychee Tea', 'description' => 'Teh dingin beraroma buah leci yang manis segar.', 'selling_price' => 18000, 'is_available' => true, 'image' => 'images/products/lychee-tea.jpg', 'is_best_seller' => false],
+            // Sweet Latte (Harga dasar Bold)
+            ['category' => 'sweet-latte', 'name' => 'Pasti Pass (Bold)', 'description' => 'Bold 15.000 | Strong 20.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 15000, 'is_available' => true, 'image' => 'images/products/pasti-pass.jpg', 'is_best_seller' => false],
+            ['category' => 'sweet-latte', 'name' => 'Kopi Pandan (Bold)', 'description' => 'Bold 18.000 | Strong 23.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 18000, 'is_available' => true, 'image' => 'images/products/kopi-pandan.jpg', 'is_best_seller' => false],
+            ['category' => 'sweet-latte', 'name' => 'Kopi Kreami (Bold)', 'description' => 'Bold 20.000 | Strong 25.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 20000, 'is_available' => true, 'image' => 'images/products/kopi-kreami.jpg', 'is_best_seller' => false],
+            ['category' => 'sweet-latte', 'name' => 'Kopi Gula Sabu (Bold)', 'description' => 'Bold 20.000 | Strong 25.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 20000, 'is_available' => true, 'image' => 'images/products/kopi-gula-sabu.jpg', 'is_best_seller' => false],
+            ['category' => 'sweet-latte', 'name' => 'Kopi Kencang (Classic)', 'description' => 'Hot Only — Classic 20.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 20000, 'is_available' => true, 'image' => 'images/products/kopi-kencang.jpg', 'is_best_seller' => false],
 
-            ['category' => 'food-snack', 'name' => 'Kentang Goreng', 'description' => 'Kentang goreng renyah di luar dan lembut di dalam, pas sebagai teman ngobrol.', 'selling_price' => 18000, 'is_available' => true, 'image' => 'images/products/kentang-goreng.jpg', 'is_best_seller' => true],
-            ['category' => 'food-snack', 'name' => 'Pisang Goreng', 'description' => 'Camilan pisang goreng hangat dengan tekstur gurih manis untuk teman kopi.', 'selling_price' => 16000, 'is_available' => true, 'image' => 'images/products/pisang-goreng.jpg', 'is_best_seller' => false],
-            ['category' => 'food-snack', 'name' => 'Rice Bowl Ayam Sambal', 'description' => 'Nasi hangat dengan potongan ayam gurih dan sambal pedas segar.', 'selling_price' => 28000, 'is_available' => true, 'image' => 'images/products/rice-bowl-ayam-sambal.jpg', 'is_best_seller' => false],
+            // Tasty Latte (Harga dasar Bold)
+            ['category' => 'tasty-latte', 'name' => 'Rose Latte (Bold)', 'description' => 'Bold 25.000 | Strong 30.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 25000, 'is_available' => true, 'image' => 'images/products/rose-latte.jpg', 'is_best_seller' => false],
+            ['category' => 'tasty-latte', 'name' => 'Butterscotch Latte (Bold)', 'description' => 'Bold 25.000 | Strong 30.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 25000, 'is_available' => true, 'image' => 'images/products/butterscotch-latte.jpg', 'is_best_seller' => false],
+            ['category' => 'tasty-latte', 'name' => 'Cinnamon Latte (Bold)', 'description' => 'Bold 25.000 | Strong 30.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 25000, 'is_available' => true, 'image' => 'images/products/cinnamon-latte.jpg', 'is_best_seller' => false],
+            ['category' => 'tasty-latte', 'name' => 'Salted Caramel Latte (Bold)', 'description' => 'Bold 25.000 | Strong 30.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 25000, 'is_available' => true, 'image' => 'images/products/salted-caramel-latte.jpg', 'is_best_seller' => false],
+
+            // Non Coffee
+            ['category' => 'non-coffee', 'name' => 'Lemon Tea', 'description' => 'IDR 15.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 15000, 'is_available' => true, 'image' => 'images/products/lemon-tea.jpg', 'is_best_seller' => false],
+            ['category' => 'non-coffee', 'name' => 'Thai Tea Hijau', 'description' => 'IDR 20.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 20000, 'is_available' => true, 'image' => 'images/products/thai-tea-hijau.jpg', 'is_best_seller' => false],
+            ['category' => 'non-coffee', 'name' => 'Thai Tea Merah', 'description' => 'IDR 20.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 20000, 'is_available' => true, 'image' => 'images/products/thai-tea-merah.jpg', 'is_best_seller' => false],
+            ['category' => 'non-coffee', 'name' => 'Matcha', 'description' => 'IDR 25.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 25000, 'is_available' => true, 'image' => 'images/products/matcha.jpg', 'is_best_seller' => false],
+            ['category' => 'non-coffee', 'name' => 'Chocolate', 'description' => 'IDR 25.000. (Takeaway +IDR 2.000; pakai tumbler sendiri harga normal)', 'selling_price' => 25000, 'is_available' => true, 'image' => 'images/products/chocolate.jpg', 'is_best_seller' => false],
         ];
 
         foreach ($productsData as $item) {
@@ -123,7 +142,7 @@ class DatabaseSeeder extends Seeder
         $stockItems = [
             ['ingredient_id' => 1, 'system_stock' => 5.00, 'physical_stock' => 4.80, 'difference' => -0.20, 'note' => 'House Blend Beans (kg) - kalibrasi pagi'],
             ['ingredient_id' => 2, 'system_stock' => 12.00, 'physical_stock' => 12.00, 'difference' => 0.00, 'note' => 'Fresh Milk (liter) - stok aman'],
-            ['ingredient_id' => 3, 'system_stock' => 6.00, 'physical_stock' => 5.50, 'difference' => -0.50, 'note' => 'Kentang Beku (pack) - pemakaian shift pagi'],
+            ['ingredient_id' => 3, 'system_stock' => 6.00, 'physical_stock' => 5.50, 'difference' => -0.50, 'note' => 'Oat Milk & Sirup (pack) - pemakaian shift pagi'],
         ];
 
         foreach ($stockItems as $stock) {
